@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biodata ala Gen Z</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a;--glass:rgba(255,255,255,0.06);--accent1:#7c3aed;--accent2:#06b6d4;--text:#e6eef8;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg1) 0%,#071330 100%);color:var(--text);padding:32px}
+    .card{width:min(920px,96%);background:linear-gradient(135deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:18px;padding:28px;display:flex;gap:20px;align-items:center;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .avatar{width:180px;height:180px;border-radius:20px;flex:0 0 180px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));font-size:72px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,0.06)}
+    .info{flex:1}
+    .name{font-size:28px;font-weight:800;margin:0}
+    .role{margin:6px 0 14px;color:rgba(230,238,248,0.7);font-weight:600}
+    .bio{font-size:14px;line-height:1.5;color:rgba(230,238,248,0.85);max-width:70ch;margin-bottom:16px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .chip{padding:6px 10px;border-radius:999px;font-weight:600;font-size:13px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;opacity:0.95}
+    .contacts{display:flex;gap:12px;flex-wrap:wrap}
+    .contact{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+    .contact a{color:var(--text);text-decoration:none;font-weight:700}
+    .small{font-size:12px;color:rgba(230,238,248,0.6)}
+    .actions{display:flex;flex-direction:column;gap:10px;margin-left:12px}
+    .btn{background:linear-gradient(90deg,var(--accent2),var(--accent1));border:none;color:#001;padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+    @media(max-width:720px){.card{flex-direction:column;align-items:flex-start;padding:18px}.avatar{width:120px;height:120px;flex:0 0 120px;font-size:48px}.actions{flex-direction:row;margin-left:0;width:100%;justify-content:space-between}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar" id="initial">N</div>
+    <div class="info">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div>
+          <h1 class="name" id="fullname">faarisa queen <span style="font-weight:400;color:rgba(230,238,248,0.6);">Aca</span></h1>
+          <div class="role">Student • Content Creator • Digital Native</div>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="copyBiodata()">Copy Bio</button>
+          <button class="ghost btn" onclick="downloadCard()">Download</button>
+        </div>
+      </div>
+      <p class="bio">Halo! Aku <strong>Aca</strong>, suka desain, musik, dan bikin konten aesthetic ✨. Senang belajar hal baru dan selalu cari inspirasi vibes baru. Yuk kenalan!</p>
+      <div class="chips">
+        <div class="chip">#aesthetic</div>
+        <div class="chip">#vibes</div>
+        <div class="chip">#design</div>
+        <div class="chip">#travel</div>
+      </div>
+      <div class="contacts">
+        <div class="contact">
+          <div>
+            <div class="small">WhatsApp</div>
+            <a href="https://wa.me/6281234567890" target="_blank">+62 812-3456-7890</a>
+          </div>
+        </div>
+        <div class="contact">
+          <div>
+            <div class="small">Instagram</div>
+            <a href="https://instagram.com/_queen_chaaaa_" target="_blank">_queen_chaaaa_
+</a>
+          </div>
+        </div>
+        <div class="contact">
+          <div>
+            <div class="small">Email</div>
+            <a href="mailto:emailkamu@example.com">emailkamu@example.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  function copyBiodata(){
+    const name=document.getElementById('fullname').innerText;
+    const bio='Halo! Aku 'Aca', suka desain, musik, dan bikin konten aesthetic ✨.';
+    const wa='+62 812-3456-7890';
+    const ig='_queen_chaaaa_';
+    const text=`${name}\n${bio}\nWA: ${wa}\nIG: ${ig}`;
+    navigator.clipboard.writeText(text).then(()=>alert('Biodata disalin ke clipboard!'));
+  }
+  async function downloadCard(){
+    if(!window.html2canvas){const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=()=>capture();s.onerror=()=>alert('Gagal memuat library.');document.body.appendChild(s);}else capture();
+    function capture(){html2canvas(document.querySelector('.card'),{scale:2}).then(canvas=>{const link=document.createElement('a');link.download='biodata-genz.png';link.href=canvas.toDataURL();link.click();});}
+  }
+  // Otomatis ambil inisial dari nama depan
+  const nameText=document.getElementById('fullname').innerText.trim();
+  const firstLetter=nameText.charAt(0).toUpperCase();
+  document.getElementById('initial').textContent=firstLetter;
+</script>
+</body>
+</html>
